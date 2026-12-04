@@ -34,6 +34,8 @@ export interface CurrencyConfig {
   usdExchangeRate: number
   /** Custom currency symbol configured by the admin (used when type === CUSTOM) */
   customCurrencySymbol: string
+  /** Optional locale for custom-currency number separators; empty follows the UI locale */
+  customCurrencyLocale?: string
   /** Exchange rate from USD to the custom currency (used when type === CUSTOM) */
   customCurrencyExchangeRate: number
 }
@@ -53,6 +55,7 @@ export const DEFAULT_CURRENCY_CONFIG: CurrencyConfig = {
   quotaPerUnit: 500000,
   usdExchangeRate: 1,
   customCurrencySymbol: '¤',
+  customCurrencyLocale: '',
   customCurrencyExchangeRate: 1,
 }
 

@@ -18,6 +18,8 @@ type GeneralSetting struct {
 	QuotaDisplayType string `json:"quota_display_type"`
 	// 自定义货币符号，用于 CUSTOM 展示类型
 	CustomCurrencySymbol string `json:"custom_currency_symbol"`
+	// 自定义货币数字格式区域设置（例如 id-ID）
+	CustomCurrencyLocale string `json:"custom_currency_locale"`
 	// 自定义货币与美元汇率（1 USD = X Custom）
 	CustomCurrencyExchangeRate float64 `json:"custom_currency_exchange_rate"`
 }
@@ -29,6 +31,7 @@ var generalSetting = GeneralSetting{
 	PingIntervalSeconds:        60,
 	QuotaDisplayType:           QuotaDisplayTypeUSD,
 	CustomCurrencySymbol:       "¤",
+	CustomCurrencyLocale:       "",
 	CustomCurrencyExchangeRate: 1.0,
 }
 

@@ -85,6 +85,8 @@ export function mapStatusDataToConfig(
     customCurrencySymbol:
       (data.custom_currency_symbol as string | undefined)?.trim() ||
       DEFAULT_CURRENCY_CONFIG.customCurrencySymbol,
+    customCurrencyLocale:
+      (data.custom_currency_locale as string | undefined)?.trim() || '',
     customCurrencyExchangeRate: toNumber(
       data.custom_currency_exchange_rate,
       DEFAULT_CURRENCY_CONFIG.customCurrencyExchangeRate

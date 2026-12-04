@@ -78,6 +78,7 @@ For commercial licensing, please contact support@quantumnous.com
  * 4. **Billing displays**: Use formatBillingCurrencyFromUSD() to avoid token display
  * 5. **Effective exchange rate**: When quotaDisplayType is 'USD', use rate of 1 regardless of config
  */
+import { toIntlLocale } from '@/i18n/languages'
 import {
   useSystemConfigStore,
   DEFAULT_CURRENCY_CONFIG,
@@ -123,6 +124,7 @@ type DisplayMeta =
       kind: 'custom'
       symbol: string
       exchangeRate: number
+      numberLocale: string
     }
   | {
       kind: 'tokens'
@@ -198,6 +200,7 @@ function getDisplayMeta(config: CurrencyConfig): DisplayMeta {
         kind: 'custom',
         symbol: config.customCurrencySymbol,
         exchangeRate: config.customCurrencyExchangeRate,
+        numberLocale: config.customCurrencyLocale ?? '',
       }
     case 'TOKENS':
       return {
@@ -302,6 +305,11 @@ function formatCurrencyValue(
   options: ResolvedCurrencyFormatOptions,
   meta: DisplayMeta
 ): string {
+  const locale =
+    meta.kind === 'custom'
+      ? (toIntlLocale(meta.numberLocale) ?? options.locale)
+      : options.locale
+
   if (meta.kind === 'tokens') {
     if (options.compact) {
       return new Intl.NumberFormat(options.locale, {
@@ -344,7 +352,7 @@ function formatCurrencyValue(
     return formatted
   }
 
-  const decimal = new Intl.NumberFormat(options.locale, {
+  const decimal = new Intl.NumberFormat(locale, {
     notation: options.compact ? 'compact' : 'standard',
     minimumFractionDigits: 0,
     maximumFractionDigits: options.compact ? 1 : digits,

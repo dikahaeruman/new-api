@@ -71,6 +71,7 @@ const createPricingSchema = (t: (key: string) => string) =>
           .number()
           .min(0.0001, t('Exchange rate must be greater than 0'))
           .optional(),
+        custom_currency_locale: z.string().optional(),
       }),
     })
     .superRefine((data, ctx) => {
@@ -238,9 +239,7 @@ export function PricingSection({ defaultValues }: PricingSectionProps) {
                     <FormLabel>
                       {displayType === 'CNY'
                         ? t('CNY per USD')
-                        : displayType === 'USD'
-                          ? t('USD Exchange Rate')
-                          : t('USD Exchange Rate')}
+                        : t('USD Exchange Rate')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -261,64 +260,147 @@ export function PricingSection({ defaultValues }: PricingSectionProps) {
             )}
 
             {displayType === 'CUSTOM' && (
-              <div className='grid gap-4 sm:grid-cols-2'>
+              <>
+                <div className='grid gap-4 sm:grid-cols-2'>
+                  <FormField
+                    control={form.control}
+                    name='general_setting.custom_currency_symbol'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t('Custom Currency Symbol')}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type='text'
+                            value={field.value ?? ''}
+                            onChange={field.onChange}
+                            name={field.name}
+                            onBlur={field.onBlur}
+                            ref={field.ref}
+                            maxLength={8}
+                            placeholder={t('e.g. ¥ or HK$')}
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          {t('Prefix used when displaying prices')}
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name='general_setting.custom_currency_exchange_rate'
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t('Units per USD')}</FormLabel>
+                        <FormControl>
+                          <Input
+                            type='number'
+                            step='0.01'
+                            value={field.value ?? ''}
+                            onChange={(e) =>
+                              field.onChange(
+                                e.target.value === ''
+                                  ? undefined
+                                  : e.target.valueAsNumber
+                              )
+                            }
+                            name={field.name}
+                            onBlur={field.onBlur}
+                            ref={field.ref}
+                            placeholder={t('e.g. 8 means 1 USD = 8 units')}
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          {t(
+                            'Conversion rate from USD to your custom currency'
+                          )}
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
                 <FormField
                   control={form.control}
-                  name='general_setting.custom_currency_symbol'
+                  name='general_setting.custom_currency_locale'
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('Custom Currency Symbol')}</FormLabel>
-                      <FormControl>
-                        <Input
-                          type='text'
-                          value={field.value ?? ''}
-                          onChange={field.onChange}
-                          name={field.name}
-                          onBlur={field.onBlur}
-                          ref={field.ref}
-                          maxLength={8}
-                          placeholder={t('e.g. ¥ or HK$')}
-                        />
-                      </FormControl>
+                      <FormLabel>{t('Number Formatting Locale')}</FormLabel>
+                      <Select
+                        items={[
+                          {
+                            value: 'system',
+                            label: t('Use interface language'),
+                          },
+                          {
+                            value: 'id-ID',
+                            label: 'Bahasa Indonesia (Indonesia)',
+                          },
+                          { value: 'en-US', label: 'English (United States)' },
+                          { value: 'en-GB', label: 'English (United Kingdom)' },
+                          { value: 'fr-FR', label: 'Français (France)' },
+                          { value: 'ru-RU', label: 'Русский (Россия)' },
+                          { value: 'ja-JP', label: '日本語 (日本)' },
+                          { value: 'vi-VN', label: 'Tiếng Việt (Việt Nam)' },
+                          { value: 'zh-CN', label: '简体中文 (中国)' },
+                          { value: 'zh-TW', label: '繁體中文 (台灣)' },
+                        ]}
+                        value={field.value || 'system'}
+                        onValueChange={(value) =>
+                          field.onChange(value === 'system' ? '' : value)
+                        }
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue
+                              placeholder={t('Select number format')}
+                            />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent alignItemWithTrigger={false}>
+                          <SelectGroup>
+                            <SelectItem value='system'>
+                              {t('Use interface language')}
+                            </SelectItem>
+                            <SelectItem value='id-ID'>
+                              Bahasa Indonesia (Indonesia)
+                            </SelectItem>
+                            <SelectItem value='en-US'>
+                              English (United States)
+                            </SelectItem>
+                            <SelectItem value='en-GB'>
+                              English (United Kingdom)
+                            </SelectItem>
+                            <SelectItem value='fr-FR'>
+                              Français (France)
+                            </SelectItem>
+                            <SelectItem value='ru-RU'>
+                              Русский (Россия)
+                            </SelectItem>
+                            <SelectItem value='ja-JP'>日本語 (日本)</SelectItem>
+                            <SelectItem value='vi-VN'>
+                              Tiếng Việt (Việt Nam)
+                            </SelectItem>
+                            <SelectItem value='zh-CN'>
+                              简体中文 (中国)
+                            </SelectItem>
+                            <SelectItem value='zh-TW'>
+                              繁體中文 (台灣)
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
                       <FormDescription>
-                        {t('Prefix used when displaying prices')}
+                        {t(
+                          'Controls digit grouping and decimal separators for the custom currency.'
+                        )}
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name='general_setting.custom_currency_exchange_rate'
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('Units per USD')}</FormLabel>
-                      <FormControl>
-                        <Input
-                          type='number'
-                          step='0.01'
-                          value={field.value ?? ''}
-                          onChange={(e) =>
-                            field.onChange(
-                              e.target.value === ''
-                                ? undefined
-                                : e.target.valueAsNumber
-                            )
-                          }
-                          name={field.name}
-                          onBlur={field.onBlur}
-                          ref={field.ref}
-                          placeholder={t('e.g. 8 means 1 USD = 8 units')}
-                        />
-                      </FormControl>
-                      <FormDescription>
-                        {t('Conversion rate from USD to your custom currency')}
-                      </FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+              </>
             )}
 
             {showDisplayInCurrencyOption && (
