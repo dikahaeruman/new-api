@@ -1,4 +1,4 @@
-# New-API Docker Compose Configuration
+# Torana Docker Compose Configuration
 # 
 # Quick Start:
 #   1. docker-compose up -d
@@ -15,9 +15,9 @@
 version: '3.4' # For compatibility with older Docker versions
 
 services:
-  new-api:
-    image: calciumion/new-api:latest
-    container_name: new-api
+  torana:
+    image: ${TORANA_IMAGE:-calciumion/new-api:latest}
+    container_name: torana
     restart: always
     command: --log-dir /app/logs
     ports:
@@ -35,7 +35,7 @@ services:
       - TZ=Asia/Shanghai
       - ERROR_LOG_ENABLED=true # 是否启用错误日志记录 (Whether to enable error log recording)
       - BATCH_UPDATE_ENABLED=true  # 是否启用批量更新 (Whether to enable batch update)
-      - NODE_NAME=new-api-node-1  # 节点名称，用于审计日志中标识节点身份；多节点/容器部署时建议设置 (Node name used in audit logs; recommended when running multiple instances or in containers)
+      - NODE_NAME=torana-node-1  # 节点名称，用于审计日志中标识节点身份；多节点/容器部署时建议设置 (Node name used in audit logs; recommended when running multiple instances or in containers)
 #      - DEFAULT_LANGUAGE=zh-CN  # 默认语言：日志输出，以及对方没有指定语言时返回的提示、邮件和通知；可选 en、zh-CN、zh-TW，不设置为 en (Default language of logs and of messages, emails and notifications when the reader states none: en, zh-CN or zh-TW; en if unset)
 #      - STREAMING_TIMEOUT=300  # 流模式无响应超时时间，单位秒，默认120秒，如果出现空补全可以尝试改为更大值 （Streaming timeout in seconds, default is 120s. Increase if experiencing empty completions）
 #      - RELAY_IDLE_CONN_TIMEOUT=90  # Relay HTTP 客户端空闲连接超时时间，单位秒，默认跟随 Go 标准库，设置为0表示不限制 (Relay HTTP client idle keep-alive timeout in seconds, defaults to Go standard library; set 0 to disable)
@@ -59,7 +59,7 @@ services:
 #      - mysql  # Uncomment if using MySQL
 #      - clickhouse  # Uncomment if using ClickHouse for LOG_SQL_DSN
     networks:
-      - new-api-network
+      - torana-network
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O - http://localhost:3000/api/status | grep -o '\"success\":\\s*true' || exit 1"]
       interval: 30s
@@ -72,7 +72,7 @@ services:
     restart: always
     command: ["redis-server", "--requirepass", "123456"]  # ⚠️ IMPORTANT: Change this password in production!
     networks:
-      - new-api-network
+      - torana-network
 
   postgres:
     image: postgres:15
@@ -85,7 +85,7 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
     networks:
-      - new-api-network
+      - torana-network
 #    ports:
 #      - "5432:5432"  # Uncomment if you need to access PostgreSQL from outside Docker
 
@@ -99,7 +99,7 @@ services:
 #    volumes:
 #      - mysql_data:/var/lib/mysql
 #    networks:
-#      - new-api-network
+#      - torana-network
 #    ports:
 #      - "3306:3306"  # Uncomment if you need to access MySQL from outside Docker
 
@@ -115,7 +115,7 @@ services:
 #    volumes:
 #      - clickhouse_data:/var/lib/clickhouse
 #    networks:
-#      - new-api-network
+#      - torana-network
 #    ports:
 #      - "8123:8123"  # HTTP interface, uncomment if you need external access
 #      - "9000:9000"  # Native interface used by the LOG_SQL_DSN example above
@@ -126,5 +126,5 @@ volumes:
 #  clickhouse_data:
 
 networks:
-  new-api-network:
+  torana-network:
     driver: bridge

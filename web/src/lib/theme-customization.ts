@@ -27,7 +27,12 @@ export const THEME_PRESETS = [
   {
     value: 'default',
     name: 'Default',
-    swatches: ['oklch(0.72 0.18 250)', 'oklch(0.7 0.12 280)'],
+    swatches: ['#0f0e0d', '#e06d44'],
+  },
+  {
+    value: 'torana',
+    name: 'Torana',
+    swatches: ['#faf8f5', '#c85a32'],
   },
   {
     // Inspired by Anthropic's official brand language: warm cream canvas

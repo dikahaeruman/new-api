@@ -21,8 +21,13 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'New API'
+export const DEFAULT_SYSTEM_NAME = 'Torana'
 export const DEFAULT_LOGO = '/logo.png'
+
+// Brand Links
+export const BRAND_DOCS_URL = '/docs'
+export const BRAND_REPO_URL = 'https://github.com/dikahaeruman/new-api'
+export const BRAND_ISSUES_URL = `${BRAND_REPO_URL}/issues`
 
 // LocalStorage Keys
 export const STORAGE_KEYS = {

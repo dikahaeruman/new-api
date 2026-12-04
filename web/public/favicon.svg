@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Torana</title>
+  <rect width="1024" height="1024" rx="224" fill="#0F0E0D"/>
+  <g fill="#E06D44" transform="translate(512 512) scale(1.18) translate(-512 -427)">
+    <path d="M240 230Q512 262 784 230C778 270 752 295 712 295H312C272 295 246 270 240 230Z"/>
+    <path d="M290 313H734C732 340 715 360 690 360H334C309 360 292 340 290 313Z"/>
+    <path d="M488 360H536V434.8A62 62 0 0 0 488 434.8Z"/>
+    <circle cx="512" cy="492" r="48"/>
+    <path d="M352 380H406V625H326V598H352Z"/>
+    <path d="M620 380H674V598H700V625H620Z"/>
+  </g>
+</svg>

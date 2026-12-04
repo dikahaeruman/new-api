@@ -66,28 +66,53 @@ export const dotColorMap = {
   yellow: 'bg-warning',
 } as const
 
+const badgeToneVarMap: Record<StatusVariant, string> = {
+  success: 'var(--success)',
+  warning: 'var(--warning)',
+  danger: 'var(--destructive)',
+  info: 'var(--info)',
+  neutral: 'var(--neutral)',
+  purple: 'var(--chart-4)',
+  amber: 'var(--warning)',
+  blue: 'var(--chart-1)',
+  cyan: 'var(--chart-2)',
+  green: 'var(--success)',
+  grey: 'var(--neutral)',
+  indigo: 'var(--chart-1)',
+  'light-blue': 'var(--info)',
+  'light-green': 'var(--success)',
+  lime: 'var(--chart-3)',
+  orange: 'var(--warning)',
+  pink: 'var(--chart-5)',
+  red: 'var(--destructive)',
+  teal: 'var(--chart-2)',
+  violet: 'var(--chart-4)',
+  yellow: 'var(--warning)',
+}
+
 export const textColorMap = {
-  success: 'text-success',
-  warning: 'text-warning',
-  danger: 'text-destructive',
-  info: 'text-info',
+  success: 'text-[color-mix(in_oklch,var(--success)_72%,var(--foreground))]',
+  warning: 'text-[color-mix(in_oklch,var(--warning)_72%,var(--foreground))]',
+  danger: 'text-[color-mix(in_oklch,var(--destructive)_72%,var(--foreground))]',
+  info: 'text-[color-mix(in_oklch,var(--info)_72%,var(--foreground))]',
   neutral: 'text-muted-foreground',
-  purple: 'text-chart-4',
-  amber: 'text-warning',
-  blue: 'text-chart-1',
-  cyan: 'text-chart-2',
-  green: 'text-success',
+  purple: 'text-[color-mix(in_oklch,var(--chart-4)_72%,var(--foreground))]',
+  amber: 'text-[color-mix(in_oklch,var(--warning)_72%,var(--foreground))]',
+  blue: 'text-[color-mix(in_oklch,var(--chart-1)_72%,var(--foreground))]',
+  cyan: 'text-[color-mix(in_oklch,var(--chart-2)_72%,var(--foreground))]',
+  green: 'text-[color-mix(in_oklch,var(--success)_72%,var(--foreground))]',
   grey: 'text-muted-foreground',
-  indigo: 'text-chart-1',
-  'light-blue': 'text-info',
-  'light-green': 'text-emerald-500 dark:text-emerald-300',
-  lime: 'text-chart-3',
-  orange: 'text-warning',
-  pink: 'text-chart-5',
-  red: 'text-destructive',
-  teal: 'text-chart-2',
-  violet: 'text-chart-4',
-  yellow: 'text-warning',
+  indigo: 'text-[color-mix(in_oklch,var(--chart-1)_72%,var(--foreground))]',
+  'light-blue': 'text-[color-mix(in_oklch,var(--info)_72%,var(--foreground))]',
+  'light-green':
+    'text-[color-mix(in_oklch,var(--success)_72%,var(--foreground))]',
+  lime: 'text-[color-mix(in_oklch,var(--chart-3)_72%,var(--foreground))]',
+  orange: 'text-[color-mix(in_oklch,var(--warning)_72%,var(--foreground))]',
+  pink: 'text-[color-mix(in_oklch,var(--chart-5)_72%,var(--foreground))]',
+  red: 'text-[color-mix(in_oklch,var(--destructive)_72%,var(--foreground))]',
+  teal: 'text-[color-mix(in_oklch,var(--chart-2)_72%,var(--foreground))]',
+  violet: 'text-[color-mix(in_oklch,var(--chart-4)_72%,var(--foreground))]',
+  yellow: 'text-[color-mix(in_oklch,var(--warning)_72%,var(--foreground))]',
 } as const
 
 export type StatusVariant = keyof typeof dotColorMap
@@ -174,9 +199,18 @@ export function StatusBadge({
     ) : null)
 
   const isBadge = type === 'badge'
+  const isNeutral = computedVariant === 'neutral' || computedVariant === 'grey'
   const title = copyable
     ? `Click to copy: ${copyText || label || ''}`
     : label || undefined
+  const { style, ...restProps } = props
+  const badgeStyle =
+    isBadge && !isNeutral
+      ? ({
+          '--badge-tone': badgeToneVarMap[computedVariant],
+          ...style,
+        } as React.CSSProperties)
+      : style
 
   return (
     <span
@@ -184,7 +218,13 @@ export function StatusBadge({
       className={cn(
         'inline-flex w-fit max-w-full min-w-0 shrink items-center font-medium tracking-normal whitespace-nowrap transition-colors',
         isBadge
-          ? cn('rounded-4xl', sizeMap[size ?? 'sm'])
+          ? cn(
+              'rounded-4xl border',
+              sizeMap[size ?? 'sm'],
+              isNeutral
+                ? 'border-border bg-muted/60'
+                : 'border-[color-mix(in_oklch,var(--badge-tone)_25%,transparent)] bg-[color-mix(in_oklch,var(--badge-tone)_14%,var(--card))]'
+            )
           : cn(
               textSizeMap[size ?? 'sm'],
               type === 'underline' && 'border-b border-current pb-px'
@@ -195,9 +235,10 @@ export function StatusBadge({
           'cursor-copy hover:brightness-95 active:scale-95 dark:hover:brightness-110',
         className
       )}
+      style={badgeStyle}
       onClick={handleClick}
       title={title}
-      {...props}
+      {...restProps}
     >
       {showDot && (
         <span

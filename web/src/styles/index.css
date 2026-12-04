@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import '@fontsource-variable/outfit';
 @import '@fontsource-variable/public-sans';
 /* Editorial serif (Lora) backing the `serif` font axis and the Anthropic
  * preset's default typography. See `--font-serif` in theme.css for the
@@ -685,6 +686,63 @@ For commercial licensing, please contact support@quantumnous.com
   .terminal-demo-spin,
   .terminal-demo-pulse {
     animation: none !important;
+  }
+}
+
+/* ── Torana landing GateDiagram single orchestrated entrance ── */
+@keyframes gate-path-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gate-orb-activate {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gate-signal-in {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: gate-path-draw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.gate-signal-out {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: gate-path-draw 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+.gate-orb-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gate-orb-activate 0.55s ease-out 0.6s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-signal-in,
+  .gate-signal-out {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .gate-orb-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

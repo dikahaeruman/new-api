@@ -55,4 +55,15 @@ Desktop distributions include Electron, which embeds Chromium, Node.js, V8,
 and other third-party components. Electron and Chromium third-party license
 notices must remain available with desktop installers and installed apps.
 
+==== Torana Modifications ====
+
+Torana
+Copyright (c) 2026 Andhika H. Santoso
+
+This distribution ("Torana") is a modified version of new-api
+(https://github.com/QuantumNous/new-api), licensed under the GNU Affero
+General Public License v3.0. Modifications include Torana visual branding,
+theme palette, internal gateway landing page, in-app user documentation,
+default configuration, and packaging.
+
 ==== End of Notices ====

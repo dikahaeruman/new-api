@@ -101,6 +101,10 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Brand check
+        working-directory: .
+        run: bash scripts/brand-check.sh
+
       - name: Typecheck
         run: bun check -b
 

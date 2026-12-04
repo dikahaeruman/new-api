@@ -16,32 +16,41 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { getLobeIcon } from '@/lib/lobe-icon'
+import { useTranslation } from 'react-i18next'
+
+import { CopyButton } from '@/components/copy-button'
 import { cn } from '@/lib/utils'
 
-interface IconCardProps {
-  iconName: string
-  size?: number
+interface CodeSnippetProps {
+  code: string
+  label?: string
   className?: string
 }
 
-/**
- * Reusable icon card component with glass morphism effect
- */
-export function IconCard({ iconName, size = 32, className }: IconCardProps) {
+export function CodeSnippet(props: CodeSnippetProps) {
+  const { t } = useTranslation()
+
   return (
     <div
       className={cn(
-        'glass-morphism group/card border-border/50 dark:border-border/20',
-        'relative overflow-hidden rounded-2xl border p-5',
-        'transition-all duration-500 hover:scale-105',
-        className
+        'border-border bg-card overflow-hidden rounded-xl border',
+        props.className
       )}
     >
-      <div className='absolute -top-8 left-1/2 h-16 w-32 -translate-x-1/2 rounded-full bg-radial from-amber-500/10 to-amber-500/0 opacity-0 blur-xl transition-opacity duration-500 group-hover/card:opacity-100' />
-      <div className='relative flex items-center justify-center'>
-        {getLobeIcon(iconName, size)}
+      <div className='border-border/80 bg-muted/35 flex items-center justify-between gap-2 border-b px-3.5 py-2'>
+        <span className='text-muted-foreground font-mono text-xs'>
+          {props.label ?? 'shell'}
+        </span>
+        <CopyButton
+          value={props.code}
+          size='sm'
+          variant='ghost'
+          aria-label={t('Copy snippet')}
+        />
       </div>
+      <pre className='overflow-x-auto p-4 font-mono text-[13px] leading-relaxed'>
+        <code className='text-foreground'>{props.code}</code>
+      </pre>
     </div>
   )
 }

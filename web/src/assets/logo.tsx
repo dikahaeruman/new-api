@@ -16,28 +16,29 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 import { cn } from '@/lib/utils'
 
 export function Logo({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
-      id='newapi-logo'
-      viewBox='0 0 24 24'
+      id='torana-logo'
+      viewBox='222 137 580 580'
       xmlns='http://www.w3.org/2000/svg'
       height='24'
       width='24'
-      fill='none'
-      stroke='currentColor'
-      strokeWidth='2'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      className={cn('size-6', className)}
+      fill='currentColor'
+      className={cn('text-brand size-6', className)}
       {...props}
     >
-      <title>New API</title>
-      <path d='M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3' />
+      <title>Torana</title>
+      <path d='M240 230Q512 262 784 230C778 270 752 295 712 295H312C272 295 246 270 240 230Z' />
+      <path d='M290 313H734C732 340 715 360 690 360H334C309 360 292 340 290 313Z' />
+      <path d='M488 360H536V434.8A62 62 0 0 0 488 434.8Z' />
+      <circle cx='512' cy='492' r='48' />
+      <path d='M352 380H406V625H326V598H352Z' />
+      <path d='M620 380H674V598H700V625H620Z' />
     </svg>
   )
 }

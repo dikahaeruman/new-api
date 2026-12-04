@@ -1,0 +1,103 @@
+README.en.md:    <a href="https://github.com/dikahaeruman/new-api/issues">Issues</a> ·
+README.en.md:## Based on New API (AGPLv3)
+README.en.md:Torana is a modified fork of [New API](https://github.com/QuantumNous/new-api) by QuantumNous and contributors, licensed under **AGPLv3**. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
+README.fr.md:    <a href="https://github.com/dikahaeruman/new-api/issues">Issues</a> ·
+README.fr.md:## Basé sur New API (AGPLv3)
+README.fr.md:Torana est un fork personnalisé de [New API](https://github.com/QuantumNous/new-api) par QuantumNous et ses contributeurs, sous licence **AGPLv3**. Voir [LICENSE](./LICENSE) et [NOTICE](./NOTICE).
+README.ja.md:    <a href="https://github.com/dikahaeruman/new-api/issues">Issues</a> ·
+README.ja.md:## New API ベース（AGPLv3）
+README.ja.md:Torana は QuantumNous およびコントリビューターによる [New API](https://github.com/QuantumNous/new-api) のフォークであり、**AGPLv3** に基づき公開されています。詳細は [LICENSE](./LICENSE) および [NOTICE](./NOTICE) をご確認ください。
+README.md:    <a href="https://github.com/dikahaeruman/new-api/issues">Issues</a> ·
+README.md:## Based on New API (AGPLv3)
+README.md:Torana is a rebranded fork of [New API](https://github.com/QuantumNous/new-api) by QuantumNous and contributors (itself based on [One API](https://github.com/songquanpeng/one-api)).
+README.zh_CN.md:    <a href="https://github.com/dikahaeruman/new-api/issues">问题反馈</a> ·
+README.zh_CN.md:## 基于 New API（AGPLv3）
+README.zh_CN.md:Torana 基于 QuantumNous 及其贡献者开发的 [New API](https://github.com/QuantumNous/new-api) 二次定制，遵循 **GNU Affero General Public License v3.0 (AGPLv3)** 协议。详情请参阅 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)。
+README.zh_TW.md:    <a href="https://github.com/dikahaeruman/new-api/issues">問題回報</a> ·
+README.zh_TW.md:## 基於 New API（AGPLv3）
+README.zh_TW.md:Torana 基於 QuantumNous 及其貢獻者開發的 [New API](https://github.com/QuantumNous/new-api) 修改衍生，遵循 **GNU Affero General Public License v3.0 (AGPLv3)** 授權。詳見 [LICENSE](./LICENSE) 與 [NOTICE](./NOTICE)。
+electron/README.md:# If you have a pre-built binary (e.g., new-api-macos)
+electron/README.md:- **Development**: `../data/new-api.db` (project directory)
+electron/README.md:- Store database in `../data/new-api.db`
+electron/README.md:cp ../new-api-macos ../new-api
+electron/build.sh:    CGO_ENABLED=1 go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags="-s -w" -o new-api
+electron/build.sh:    CGO_ENABLED=1 go build -pgo="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo" -ldflags="-s -w" -o new-api.exe
+electron/main.js:      binaryName = 'new-api';
+electron/main.js:      binaryName = 'new-api.exe';
+electron/main.js:    const binaryName = platform === 'win32' ? 'new-api.exe' : 'new-api';
+electron/main.js:    env.SQLITE_PATH = path.join(dataDir, 'new-api.db');
+electron/package.json:          "from": "../new-api",
+electron/package.json:          "from": "../new-api.exe",
+electron/package.json:          "to": "bin/new-api"
+electron/package.json:          "to": "bin/new-api.exe"
+electron/package.json:    "url": "https://github.com/dikahaeruman/new-api"
+web/src/components/ai-elements/reasoning.tsx:            parserId='new-api-reasoning'
+web/src/components/ai-elements/response.tsx:const DEFAULT_PARSER_ID = 'new-api-response'
+web/src/components/layout/components/footer.tsx:        href='https://github.com/QuantumNous/new-api'
+web/src/components/layout/components/footer.tsx:        {t('New API')}
+web/src/features/about/index.tsx:                New API ({UPSTREAM_REPO_URL})
+web/src/features/about/index.tsx:              '{{systemName}} (Copyright © 2026 Andhika H. Santoso) is a modified fork of New API, originally based on One API. Modifications include Torana visual branding, color theme, internal landing page, in-app user documentation, default settings, and packaging.',
+web/src/features/about/index.tsx:            Frontend design and development by New API contributors.
+web/src/features/about/index.tsx:const UPSTREAM_REPO_URL = 'https://github.com/QuantumNous/new-api'
+web/src/features/auth/components/telegram-login-dialog.tsx:    () => `newApiTelegramLogin${++telegramCallbackSequence}`
+web/src/features/channels/components/drawers/channel-mutate-drawer.tsx:                          'Custom API base URL. For official channels, New API has built-in addresses. Only fill this for third-party proxy sites or special endpoints. Do not add /v1 or trailing slash.'
+web/src/features/channels/components/drawers/channel-mutate-drawer.tsx:                          'This channel serves the models of every selected plugin. The upstream New API gateway must have the same plugins installed.'
+web/src/features/channels/components/drawers/channel-mutate-drawer.tsx:          'Warning: Base URL should not end with /v1. New API will handle it automatically. This may cause request failures.'
+web/src/features/channels/components/drawers/channel-mutate-drawer.tsx:        .filter(supportsNewAPIUpstream)
+web/src/features/channels/components/drawers/channel-mutate-drawer.tsx:  supportsNewAPIUpstream,
+web/src/features/channels/constants.ts:      "New API's flexible channel lets you configure upstream addresses and authentication per endpoint, choose native forwarding or supported protocol conversions, and configure model listing and balance queries independently",
+web/src/features/channels/constants.ts:      'Connect to New API model services with support for multiple task plugins',
+web/src/features/channels/constants.ts:  50: 'Format: AccessKey|SecretKey (or just ApiKey if upstream is New API)',
+web/src/features/channels/constants.ts:  60: 'New API',
+web/src/features/channels/constants.ts:  8: 'If connecting to upstream One API or New API relay projects, use OpenAI type instead unless you know what you are doing',
+web/src/features/channels/lib/channel-form.ts:  // - Claude request fields: Anthropic and New API
+web/src/features/channels/lib/channel-form.ts:  // - OpenAI request fields: OpenAI, Codex, and New API
+web/src/features/channels/lib/channel-form.ts:  // - OpenAI, Anthropic, Codex, and New API: allow_service_tier
+web/src/features/channels/lib/channel-plugin-extensions.ts:// A New API channel proxies an upstream gateway that may host many plugins,
+web/src/features/channels/lib/channel-plugin-extensions.ts:// A New API channel proxies another gateway, which serves a plugin's wire
+web/src/features/channels/lib/channel-plugin-extensions.ts:export function supportsNewAPIUpstream(
+web/src/features/channels/lib/channel-type-config.ts:    icon: 'NewAPI',
+web/src/features/channels/lib/channel-type-config.ts:    icon: 'newapi',
+web/src/features/channels/lib/channel-utils.ts:    58: 'NewAPI', // Advanced Custom
+web/src/features/channels/lib/channel-utils.ts:    60: 'NewAPI', // New API
+web/src/features/channels/lib/plugin-login.ts:export const PLUGIN_LOGIN_BROADCAST_CHANNEL = 'new-api-plugin-login'
+web/src/features/chat/lib/chat-links.ts:      `name=${encodeURIComponent('New API')}`,
+web/src/features/chat/lib/chat-links.ts:      id: 'new-api',
+web/src/features/chat/lib/chat-links.ts:      platform: 'new-api',
+web/src/features/chat/lib/send-to-fluent.ts:    id: 'new-api',
+web/src/features/chat/lib/send-to-fluent.ts:  const container = document.getElementById('fluent-new-api-container')
+web/src/features/keys/api.ts:// Create a new API key
+web/src/features/keys/components/api-keys-mutate-drawer.tsx:              : t('Add a new API key by providing necessary info.')}
+web/src/features/subscriptions/types.ts:    // surfaced for future flows (refund / cancel from new-api's own UI).
+web/src/features/system-info/components/system-instances-panel.tsx:                                    NODE_NAME=new-api-master-1
+web/src/features/system-settings/integrations/waffo-pancake-settings-section.tsx:                  'The bound Product powers wallet top-ups: when a user enters any amount, new-api runs the checkout against this single Pancake product and overrides the price per session — no need to pre-create $1 / $5 / $10 SKUs.'
+web/src/features/system-settings/integrations/waffo-pancake-settings-section.tsx:                  'The bound Store is the parent container for every Pancake product new-api creates from this admin — both the wallet top-up product and any subscription-plan products. One store is enough; pin a different one only if you genuinely run separate Pancake catalogs.'
+web/src/features/system-settings/integrations/waffo-pancake-settings-section.tsx:const DEFAULT_NEW_PRODUCT_NAME = 'new-api-charge-product'
+web/src/features/system-settings/integrations/waffo-pancake-settings-section.tsx:const DEFAULT_NEW_STORE_NAME = 'new-api-store'
+web/src/features/system-settings/models/constants.ts:  '/llm-metadata/api/newapi/ratio_config-v1-base.json'
+web/src/features/system-update/api.ts:      'https://api.github.com/repos/QuantumNous/new-api/releases?per_page=100',
+web/src/features/system-update/releases.ts:  return `https://github.com/QuantumNous/new-api/releases/tag/${encodeURIComponent(release.tag_name)}`
+web/src/features/task-plugins/components/marketplace-install-dialog.tsx:            'Installing sends the plugin name, its version and a random ID of this gateway to newapi.ai to count installs.'
+web/src/features/task-plugins/components/marketplace-source-menu.tsx:        label: prefix + t('Backup site ({{site}})', { site: 'www.newapi.pro' }),
+web/src/features/task-plugins/components/marketplace-source-menu.tsx:        label: prefix + t('Main site ({{site}})', { site: 'www.newapi.ai' }),
+web/src/features/task-plugins/components/marketplace-source-menu.tsx:    // Two lists on www.newapi.ai would read the same without their names.
+web/src/features/task-plugins/components/marketplace-source-menu.tsx: * Where plugins are downloaded from: the main site www.newapi.ai, the backup
+web/src/features/task-plugins/components/marketplace-source-menu.tsx: * site www.newapi.pro, or another list such as GitHub. Managing the lists sits
+web/src/features/task-plugins/components/marketplace-updates-dialog.tsx:                  'Installing sends the plugin name, its version and a random ID of this gateway to newapi.ai to count installs.'
+web/src/features/task-plugins/components/plugin-code-lookup.tsx:/** newapi.ai gives every official and community plugin an 8-digit code. */
+web/src/features/task-plugins/lib/marketplace.ts:  'https://raw.githubusercontent.com/QuantumNous/new-api-plugins/main/index.json'
+web/src/features/task-plugins/lib/marketplace.ts:  'https://www.newapi.ai/api/v1/community/index.json'
+web/src/features/task-plugins/lib/marketplace.ts:  'https://www.newapi.ai/api/v1/plugins/index.json'
+web/src/features/task-plugins/lib/plugin-site.ts: * `fetch` for plugin lists, plugin files and logos. Requests to www.newapi.ai
+web/src/features/task-plugins/lib/plugin-site.ts: * go to the backup site www.newapi.pro when the user picked it; both sites
+web/src/features/task-plugins/lib/plugin-site.ts: * newapi.ai.
+web/src/features/task-plugins/lib/plugin-site.ts:/** Whether an address is on www.newapi.ai, so the site choice applies to it. */
+web/src/features/task-plugins/lib/plugin-site.ts:const AI_ORIGIN = 'https://www.newapi.ai'
+web/src/features/task-plugins/lib/plugin-site.ts:const PRO_ORIGIN = 'https://www.newapi.pro'
+web/src/features/wallet/types.ts:      // future flows (refund / cancel from new-api's own UI) can use them
+web/src/lib/auth-session-sync.ts:const AUTH_SYNC_CHANNEL = 'new-api:auth-session'
+web/src/lib/auth-session-sync.ts:const AUTH_SYNC_STORAGE_KEY = 'new-api:auth-session:event'
+web/src/lib/auth-session.ts:      'new-api:auth-refresh',
+web/src/lib/channel-connection-info.ts:export const CHANNEL_CONNECTION_INFO_TYPE = 'newapi_channel_conn'
+web/src/lib/constants.ts:export const BRAND_REPO_URL = 'https://github.com/dikahaeruman/new-api'
+web/src/stores/plugin-site-store.ts: * www.newapi.ai, `pro` the backup site www.newapi.pro. Only the user changes it.

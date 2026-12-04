@@ -32,6 +32,67 @@ For commercial licensing, please contact support@quantumnous.com
  *   blocks so an explicit user choice overrides the preset's default radius.
  */
 
+/* ── Preset primary-hover fallback ────────────────────────────────────── */
+[data-theme-preset]:not([data-theme-preset='torana']) {
+  --brand: var(--primary);
+  --primary-hover: color-mix(in oklch, var(--primary) 88%, transparent);
+}
+
+/* ── Torana ───────────────────────────────────────────────────────────── */
+[data-theme-preset='torana'] {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --brand: #c85a32;
+  --primary: #b24b26;
+  --primary-hover: #9e4120;
+  --primary-foreground: #ffffff;
+  --secondary: #f2eee9;
+  --secondary-foreground: #6b3520;
+  --muted: #f2eee9;
+  --muted-foreground: #6e665f;
+  --border: #e7e2dc;
+  --input: #e7e2dc;
+  --ring: #b24b26;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #c85a32;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent-foreground: #9e4120;
+  --sidebar-border: #e7e2dc;
+  --sidebar-ring: #b24b26;
+  --radius: 1rem;
+}
+.dark [data-theme-preset='torana'] {
+  --background: #0f0e0d;
+  --foreground: #f5f2ee;
+  --card: #191716;
+  --card-foreground: #f5f2ee;
+  --popover: #1f1c1b;
+  --popover-foreground: #f5f2ee;
+  --brand: #e06d44;
+  --primary: #e06d44;
+  --primary-hover: #ee845d;
+  --primary-foreground: #0f0e0d;
+  --secondary: #221f1d;
+  --secondary-foreground: #f2c2ae;
+  --muted: #221f1d;
+  --muted-foreground: #a39b93;
+  --border: #2b2826;
+  --input: #2b2826;
+  --ring: #ee845d;
+  --sidebar: #191716;
+  --sidebar-foreground: #f5f2ee;
+  --sidebar-primary: #e06d44;
+  --sidebar-primary-foreground: #0f0e0d;
+  --sidebar-accent-foreground: #f2c2ae;
+  --sidebar-border: #2b2826;
+  --sidebar-ring: #ee845d;
+}
+
 /* ── Underground ──────────────────────────────────────────────────────── */
 [data-theme-preset='underground'] {
   --primary: oklch(0.5315 0.0694 156.19);
