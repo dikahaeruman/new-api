@@ -141,6 +141,53 @@ describe('security sidebar visibility', () => {
   })
 })
 
+describe('commercial sidebar module defaults', () => {
+  it('hides Wallet, Redemption Codes, and Subscriptions by default when unconfigured', () => {
+    const config = parseSidebarModulesAdmin('')
+    expect(config.personal.topup).toBe(false)
+    expect(config.admin.redemption).toBe(false)
+    expect(config.admin.subscription).toBe(false)
+
+    const { result } = sidebarFor()
+    const titles = result.current
+      .flatMap((group) => group.items)
+      .map((item) => item.title)
+    expect(titles).not.toContain('Wallet')
+    expect(titles).not.toContain('Redemption Codes')
+    expect(titles).not.toContain('Subscriptions')
+    expect(titles).toEqual(
+      expect.arrayContaining([
+        'API Keys',
+        'Usage Logs',
+        'Profile',
+        'Security & Access',
+        'Channels',
+        'Models',
+        'Users',
+      ])
+    )
+  })
+
+  it('shows commercial modules again when admin explicitly enables them', () => {
+    const adminOverride = {
+      personal: { enabled: true, topup: true },
+      admin: { enabled: true, redemption: true, subscription: true },
+    }
+    const config = parseSidebarModulesAdmin(JSON.stringify(adminOverride))
+    expect(config.personal.topup).toBe(true)
+    expect(config.admin.redemption).toBe(true)
+    expect(config.admin.subscription).toBe(true)
+
+    const { result } = sidebarFor(adminOverride)
+    const titles = result.current
+      .flatMap((group) => group.items)
+      .map((item) => item.title)
+    expect(titles).toEqual(
+      expect.arrayContaining(['Wallet', 'Redemption Codes', 'Subscriptions'])
+    )
+  })
+})
+
 describe('audit log sidebar entry', () => {
   it('admin settings default Audit Logs to visible and preserve its independent toggle when saved', () => {
     const config = parseSidebarModulesAdmin(

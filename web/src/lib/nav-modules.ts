@@ -193,21 +193,32 @@ export async function getModuleAccessForGuard(
   }
 }
 
+const SIDEBAR_MODULE_DEFAULTS: Record<string, Record<string, boolean>> = {
+  personal: {
+    topup: false,
+  },
+  admin: {
+    redemption: false,
+    subscription: false,
+  },
+}
+
 /**
  * Whether an admin sidebar entry is enabled by `SidebarModulesAdmin`.
  *
- * Fails open: an absent, blank, or unparsable configuration keeps every module
- * visible, so a status read that has not landed yet cannot blank the sidebar.
+ * Falls back to `SIDEBAR_MODULE_DEFAULTS` (or `true` for modules without an
+ * explicit default) when configuration is absent, blank, or unparsable.
  */
 export function isSidebarModuleEnabled(
   section: string,
   module: string
 ): boolean {
+  const defaultEnabled = SIDEBAR_MODULE_DEFAULTS[section]?.[module] ?? true
   const status = readCachedStatus()
-  if (!status) return true
+  if (!status) return defaultEnabled
 
   const raw = status.SidebarModulesAdmin
-  if (!raw || String(raw).trim() === '') return true
+  if (!raw || String(raw).trim() === '') return defaultEnabled
 
   try {
     const parsed = JSON.parse(String(raw)) as Record<
@@ -215,11 +226,13 @@ export function isSidebarModuleEnabled(
       Record<string, boolean>
     >
     const sectionConfig = parsed[section]
-    if (!sectionConfig) return true
+    if (!sectionConfig) return defaultEnabled
     if (sectionConfig.enabled === false) return false
-    if (sectionConfig[module] === false) return false
-    return true
+    if (sectionConfig[module] !== undefined) {
+      return sectionConfig[module] !== false
+    }
+    return defaultEnabled
   } catch {
-    return true
+    return defaultEnabled
   }
 }

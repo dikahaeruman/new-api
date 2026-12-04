@@ -26,7 +26,8 @@ export const DEFAULT_LOGO = '/logo.png'
 
 // Brand Links
 export const BRAND_DOCS_URL = '/docs'
-export const BRAND_REPO_URL = 'https://github.com/dikahaeruman/new-api'
+export const BRAND_REPO_SLUG = 'dikahaeruman/new-api'
+export const BRAND_REPO_URL = `https://github.com/${BRAND_REPO_SLUG}`
 export const BRAND_ISSUES_URL = `${BRAND_REPO_URL}/issues`
 
 // LocalStorage Keys

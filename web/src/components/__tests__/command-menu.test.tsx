@@ -35,7 +35,12 @@ import { useAuthStore } from '@/stores/auth-store'
 import { CommandMenu } from '../command-menu'
 import { Search } from '../search'
 
-const adminEntries = ['Channels', 'Models', 'Users', 'Redemption Codes']
+const adminEntries = ['Channels', 'Models', 'Users']
+const defaultHiddenCommercialEntries = [
+  'Wallet',
+  'Redemption Codes',
+  'Subscriptions',
+]
 const superAdminEntries = [
   'System Info',
   'Plugins',
@@ -108,9 +113,13 @@ test('regular users only find their own console pages in search', async () => {
   const entries = await searchEntriesFor(ROLE.USER)
 
   expect(entries).toEqual(
-    expect.arrayContaining(['API Keys', 'Usage Logs', 'Wallet', 'Profile'])
+    expect.arrayContaining(['API Keys', 'Usage Logs', 'Profile'])
   )
-  for (const entry of [...adminEntries, ...superAdminEntries]) {
+  for (const entry of [
+    ...adminEntries,
+    ...superAdminEntries,
+    ...defaultHiddenCommercialEntries,
+  ]) {
     expect(entries).not.toContain(entry)
   }
 })
@@ -119,7 +128,10 @@ test('admins find admin pages in search but not super admin pages', async () => 
   const entries = await searchEntriesFor(ROLE.ADMIN)
 
   expect(entries).toEqual(expect.arrayContaining(adminEntries))
-  for (const entry of superAdminEntries) {
+  for (const entry of [
+    ...superAdminEntries,
+    ...defaultHiddenCommercialEntries,
+  ]) {
     expect(entries).not.toContain(entry)
   }
 })
@@ -136,9 +148,23 @@ test('super admins find Request processing right after Plugins', async () => {
 test('pages hidden in the sidebar settings stay out of search', async () => {
   const entries = await searchEntriesFor(
     ROLE.USER,
-    JSON.stringify({ personal: { enabled: true, topup: false } })
+    JSON.stringify({ personal: { enabled: true, security: false } })
   )
 
-  expect(entries).not.toContain('Wallet')
+  expect(entries).not.toContain('Security & Access')
   expect(entries).toContain('Profile')
+})
+
+test('admins can re-enable commercial modules so they appear in search', async () => {
+  const entries = await searchEntriesFor(
+    ROLE.ADMIN,
+    JSON.stringify({
+      personal: { enabled: true, topup: true },
+      admin: { enabled: true, redemption: true, subscription: true },
+    })
+  )
+
+  expect(entries).toEqual(
+    expect.arrayContaining(defaultHiddenCommercialEntries)
+  )
 })

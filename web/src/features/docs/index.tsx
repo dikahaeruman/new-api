@@ -25,11 +25,13 @@ import { CopyButton } from '@/components/copy-button'
 import { PublicLayout } from '@/components/layout'
 import { Footer } from '@/components/layout/components/footer'
 import { Button } from '@/components/ui/button'
+import { Combobox } from '@/components/ui/combobox'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 
+import { ClientConfigGenerator } from './components/client-config-generator'
 import { CodeSnippet } from './components/code-snippet'
 import {
   ApiKeysSection,
@@ -38,12 +40,21 @@ import {
   WorkflowsSection,
 } from './components/docs-user-sections'
 import { buildDocsSnippets } from './data/snippets'
+import { useDocsModels } from './hooks/use-docs-models'
 
 export function Docs() {
   const { t } = useTranslation()
   const { status } = useStatus()
   const { systemName } = useSystemConfig()
   const displayName = systemName || DEFAULT_SYSTEM_NAME
+  const {
+    availableModels,
+    liveCount,
+    isLive,
+    selectedModel,
+    setSelectedModel,
+    resolvedModels,
+  } = useDocsModels()
 
   let origin = 'https://your-gateway.example.com'
   if (
@@ -55,10 +66,30 @@ export function Docs() {
     origin = window.location.origin
   }
   const baseUrl = `${origin}/v1`
-  const snippets = useMemo(() => buildDocsSnippets(origin), [origin])
+
+  const modelOptions = useMemo(
+    () =>
+      availableModels.map((modelName) => ({
+        value: modelName,
+        label: modelName,
+      })),
+    [availableModels]
+  )
+
+  const snippets = useMemo(
+    () =>
+      buildDocsSnippets(origin, {
+        model: resolvedModels.primaryModel,
+        claudeModel: resolvedModels.claudeModel,
+        geminiModel: resolvedModels.geminiModel,
+        embeddingModel: resolvedModels.embeddingModel,
+      }),
+    [origin, resolvedModels]
+  )
 
   const toc = [
     { id: 'getting-started', label: t('Getting Started') },
+    { id: 'config-generator', label: t('Client Config Generator') },
     { id: 'api-keys', label: t('Managing API Keys') },
     { id: 'clients', label: t('Client & IDE Setup') },
     { id: 'workflows', label: t('Common Workflows') },
@@ -132,8 +163,8 @@ export function Docs() {
             )}
           </p>
 
-          <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:items-center'>
-            <div className='border-border bg-card flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl border px-3.5 py-2 sm:max-w-md'>
+          <div className='mt-6 flex flex-col gap-3 lg:flex-row lg:items-stretch'>
+            <div className='border-border bg-card flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl border px-3.5 py-2'>
               <div className='min-w-0'>
                 <span className='text-muted-foreground block text-[11px]'>
                   {t('Base URL')}
@@ -150,7 +181,37 @@ export function Docs() {
               />
             </div>
 
-            <div className='flex flex-wrap items-center gap-2'>
+            <div className='border-border bg-card flex min-w-0 flex-1 flex-col justify-center gap-1 rounded-xl border px-3.5 py-2'>
+              <div className='flex items-center justify-between gap-2'>
+                <label
+                  htmlFor='docs-model-selector'
+                  className='text-muted-foreground text-[11px]'
+                >
+                  {t('Example Model')}
+                </label>
+                <span className='text-muted-foreground text-[11px]'>
+                  {isLive
+                    ? t('{{count}} gateway models', { count: liveCount })
+                    : t('Default examples')}
+                </span>
+              </div>
+              <Combobox
+                id='docs-model-selector'
+                options={modelOptions}
+                value={selectedModel}
+                onValueChange={(value) => {
+                  if (value) setSelectedModel(value)
+                }}
+                placeholder={t('Select a model')}
+                searchPlaceholder={t('Search models...')}
+                emptyText={t('No models found')}
+                aria-label={t('Select example model')}
+                openOnFocus
+                className='w-full font-mono text-sm'
+              />
+            </div>
+
+            <div className='flex flex-wrap items-center gap-2 lg:shrink-0'>
               <Button
                 variant='outline'
                 className='h-10 rounded-lg px-3.5 text-sm'
@@ -249,7 +310,14 @@ export function Docs() {
               </ol>
             </section>
 
-            {/* 2. Managing API Keys */}
+            {/* 2. Client Config Generator */}
+            <ClientConfigGenerator
+              origin={origin}
+              selectedModel={resolvedModels.primaryModel}
+              claudeModel={resolvedModels.claudeModel}
+            />
+
+            {/* 3. Managing API Keys */}
             <ApiKeysSection />
 
             {/* 3. Client & IDE Setup */}
@@ -317,8 +385,8 @@ export function Docs() {
                       <dt className='text-muted-foreground font-medium'>
                         {t('Model')}
                       </dt>
-                      <dd className='text-foreground'>
-                        {t('Any model name listed in Model Square')}
+                      <dd className='text-foreground font-mono break-all'>
+                        {resolvedModels.primaryModel}
                       </dd>
                     </dl>
                   </div>

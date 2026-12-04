@@ -14,7 +14,9 @@ merges know where conflicts are expected.
 | Docs | In-app `/docs` (configurable via `general_setting.docs_link`) |
 | Repository | https://github.com/dikahaeruman/new-api |
 | Plugin marketplace | Upstream (`newapi.ai`), unchanged |
-| Docker registry | Not decided — CI still publishes the upstream image name |
+| Docker registry | `ghcr.io/dikahaeruman/torana` (GHCR, overridable via `DOCKER_IMAGE_NAME` / `DOCKER_REGISTRY` repo vars) |
+| Default timezone | `Asia/Jakarta` (in `docker-compose.yml`) |
+| Update checker | https://github.com/dikahaeruman/new-api (via `BRAND_REPO_SLUG`) |
 
 ## Logo
 
@@ -75,3 +77,5 @@ the link to https://github.com/QuantumNous/new-api. Do not remove it.
 - `common/constants.go`
 - `electron/package.json`, `electron/main.js`
 - `README*.md`, `NOTICE`
+- `.github/workflows/docker-build.yml`, `.github/workflows/docker-image-branch.yml`, `docker-compose.yml`
+- `web/src/features/system-update/api.ts`, `web/src/features/system-update/releases.ts`

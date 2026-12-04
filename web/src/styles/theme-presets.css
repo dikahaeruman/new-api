@@ -64,7 +64,7 @@ For commercial licensing, please contact support@quantumnous.com
   --sidebar-accent-foreground: #9e4120;
   --sidebar-border: #e7e2dc;
   --sidebar-ring: #b24b26;
-  --radius: 1rem;
+  --radius: 0.625rem;
 }
 .dark [data-theme-preset='torana'] {
   --background: #0f0e0d;
